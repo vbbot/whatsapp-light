@@ -156,6 +156,7 @@ func NewClient(dbPath string, l Listener) (*Client, error) {
 		Level(zerolog.InfoLevel).With().Timestamp().Logger()
 	ctx := logger.WithContext(context.Background())
 
+	store.SetWAVersion(store.WAVersionContainer{2, 3000, 1058029178})
 	store.DeviceProps.Os = proto.String("Android")
 	store.DeviceProps.PlatformType = waCompanionReg.DeviceProps_CHROME.Enum()
 	// Ask for all history when linking, not just recent months. Only read at pairing.
