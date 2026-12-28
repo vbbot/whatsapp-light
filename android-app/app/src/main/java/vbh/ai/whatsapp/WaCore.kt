@@ -1413,7 +1413,8 @@ object WaCore : Listener {
         }
     }
 
-    private fun clearNotification(chat: String) = app.getSystemService(NotificationManager::class.java).cancel(chat.hashCode())
+    /** Removes [chat]'s message notification, if it has one. */
+    fun clearNotification(chat: String) = app.getSystemService(NotificationManager::class.java).cancel(chat.hashCode())
 
     override fun onMediaReady(
         id: String,
