@@ -139,6 +139,7 @@ fun ThreadScreen(
     // Whatever arrives while the thread is open counts as read.
     LaunchedEffect(newest?.id, seenStatus, connected) {
         MessageStore.markRead(chat)
+        WaCore.clearNotification(chat)
         WaCore.sendReadReceipts(chat)
     }
     ScrollDownForOwnMessages(listState, newest)
